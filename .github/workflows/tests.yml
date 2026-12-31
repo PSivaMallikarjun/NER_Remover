@@ -1,0 +1,12 @@
+name: Python tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run redaction tests
+        working-directory: local-app
+        run: python3 -m unittest -v

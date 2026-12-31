@@ -14,7 +14,10 @@ def redact(text, names=()):
         patterns["NAME"] = r"(?<!\w)(?:" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True) if n) + r")(?!\w)"
         if not any(names):
             patterns.pop("NAME")
-    for label, pattern in patterns.items():
+    for label in ("URL", "EMAIL", "PHONE", "NAME"):
+        if label not in patterns:
+            continue
+        pattern = patterns[label]
         text = re.sub(pattern, "[" + label + "]", text, flags=re.I)
     return text
 
